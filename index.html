@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRIS AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #1a202c;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      z-index: 0;
+      opacity: 0.4;
+      transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%);
+      background-size: 100% 4px;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.1;
+    }
+    .text-glow-cyan { text-shadow: 0 0 12px rgba(34, 211, 238, 0.95), 0 0 25px rgba(34, 211, 238, 0.6); }
+    .border-glow-cyan { box-shadow: 0 0 20px rgba(34, 211, 238, 0.3); }
+    .custom-scrollbar::-webkit-scrollbar { width: 2px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.4); border-radius: 10px; }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "face-api.js": "https://esm.sh/face-api.js@^0.22.2",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "crypto": "https://esm.sh/crypto@^1.0.1",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "@vladmandic/face-api": "https://esm.sh/@vladmandic/face-api@^1.7.15",
+    "cors": "https://esm.sh/cors@^2.8.6",
+    "express": "https://esm.sh/express@^5.2.1",
+    "fs": "https://esm.sh/fs@^0.0.1-security",
+    "dotenv": "https://esm.sh/dotenv@^17.2.3",
+    "stream": "https://esm.sh/stream@^0.0.3",
+    "path": "https://esm.sh/path@^0.12.7",
+    "googleapis": "https://esm.sh/googleapis@^170.1.0",
+    "buffer": "https://esm.sh/buffer@^6.0.3",
+    "url": "https://esm.sh/url@^0.11.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="orb-1" class="ambient-orb w-[900px] h-[900px] -top-60 -left-60 bg-cyan-400"></div>
+  <div id="orb-2" class="ambient-orb w-[800px] h-[800px] -bottom-40 -right-40 bg-purple-700"></div>
+  <div id="orb-3" class="ambient-orb w-[600px] h-[600px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-cyan-300 opacity-10"></div>
+  
+  <div id="root"></div>
+  <div class="scanline"></div>
+  
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
